@@ -8,7 +8,7 @@ export const siteConfig = {
   businessType: "Website Development & Digital Solutions",
   country: "Nepal",
   tagline: "Affordable Web Solutions. Stronger Online Presence.",
-  url: "https://surajdigital.vercel.app",
+  url: "https://surajdigital-ten.vercel.app",
   email: "surazdigital@gmail.com",
   whatsappDisplay: "+977 9703022143",
   whatsappNumber: "9779703022143",

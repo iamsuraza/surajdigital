@@ -3,7 +3,7 @@
 Production-ready, frontend-only website for **Suraj Digital** (`Website Development & Digital Solutions`, Nepal), built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**, ready for Vercel deployment.
 
 - **Tagline:** Affordable Web Solutions. Stronger Online Presence.
-- **Website:** https://surajdigital.vercel.app/
+- **Website:** https://surajdigital-ten.vercel.app/
 - **Email:** surazdigital@gmail.com
 - **WhatsApp:** +977 9703022143
 - **Facebook:** https://www.facebook.com/surajdigital0/
