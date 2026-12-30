@@ -1,20 +1,28 @@
 {
   "name": "suraj-digital-website",
   "version": "1.0.0",
-  "description": "Official modern website for Suraj Digital - Affordable Digital Solutions in Nepal",
-  "main": "index.html",
+  "private": true,
   "scripts": {
-    "build": "node build.js",
-    "start": "python -m http.server 8000",
-    "serve": "npx serve ."
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit"
   },
-  "keywords": [
-    "suraj-digital",
-    "nepal-website",
-    "portfolio",
-    "business-website",
-    "lalitpur"
-  ],
-  "author": "Suraj Kumar Gupta",
-  "license": "ISC"
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "next": "^15.3.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "eslint": "^9.24.0",
+    "eslint-config-next": "^15.3.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0"
+  }
 }

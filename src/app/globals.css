@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Brand Palette */
+  --color-navy: #0b1630;
+  --color-navy-deep: #101f3d;
+  --color-navy-soft: #1a2d54;
+  --color-gold: #f2b544;
+  --color-gold-hover: #e0a12b;
+  --color-gold-soft: #fdf4e1;
+  --color-teal: #0e7c8b;
+  --color-teal-soft: #e7f4f6;
+  --color-surface: #f6f8fc;
+  --color-surface-alt: #eef2f8;
+  --color-ink: #0b1630;
+  --color-body: #334155;
+  --color-muted: #64748b;
+  --color-border: #e2e8f0;
+  --color-whatsapp: #16a34a;
+  --color-whatsapp-hover: #15803d;
+
+  /* Typography */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #0b1630;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #334155;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    color: #0b1630;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #f2b544;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Subtle architectural patterns */
+.bg-grid-pattern {
+  background-image: linear-gradient(
+      to right,
+      rgba(11, 22, 48, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(11, 22, 48, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-dot-pattern {
+  background-image: radial-gradient(
+    rgba(11, 22, 48, 0.1) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+}
+
+.bg-dot-light {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.12) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+/* Reveal-on-scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Gentle floating motion for hero accent cards */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes floatDelayed {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatDelayed 7s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+/* Subtle accordion smooth grid transition */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .animate-float-slow,
+  .animate-float-delayed {
+    animation: none !important;
+  }
+
+  .accordion-panel {
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
